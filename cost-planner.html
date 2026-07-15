@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Planning - RK Wedding Planner</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7f7;
+            color: #333;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4a373;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #d4a373;
+        }
+        
+        .login-btn {
+            padding: 8px 20px;
+            background-color: #d4a373;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: #c69c72;
+        }
+        
+        /* Budget Planning Page Styles */
+        .planner-page {
+            padding: 120px 0 80px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .page-title h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .page-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Budget Categories */
+        .budget-categories {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .category-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-img {
+            height: 200px;
+            background-position: center;
+            background-size: cover;
+        }
+        
+        .category-content {
+            padding: 25px;
+        }
+        
+        .category-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .category-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .category-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px 0;
+            background-color: #d4a373;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .category-btn:hover {
+            background-color: #c69c72;
+        }
+        
+        /* Budget Summary Section */
+        .budget-summary {
+            background-color: #fefae0;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 60px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .summary-title {
+            font-size: 28px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .summary-item {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .summary-item h4 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .summary-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4a373;
+        }
+        
+        .total-budget {
+            grid-column: span 3;
+            background-color: #f8f1d0;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .total-budget h4 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .total-amount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #d4a373;
+        }
+        
+        /* Tips Section */
+        .tips-section {
+            margin-bottom: 60px;
+        }
+        
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .tip-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #f9f7f7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #d4a373;
+        }
+        
+        .tip-card h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 20px;
+        }
+        
+        .tip-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+        
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .section-heading h2 {
+            font-size: 30px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .section-heading p {
+            color: #666;
+        }
+        
+        .accordion {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .accordion-header {
+            padding: 20px;
+            background-color: #fff;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background-color: #f9f7f7;
+        }
+        
+        .accordion-header h3 {
+            font-size: 18px;
+            color: #333;
+        }
+        
+        .accordion-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #d4a373;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: #f9f7f7;
+        }
+        
+        .accordion-content p {
+            padding: 20px 0;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .accordion-item.active .accordion-content {
+            max-height: 300px; /* Increased to accommodate longer answers */
+        }
+        
+        .accordion-item.active .accordion-icon {
+            background-color: #333;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d4a373;
+            margin-bottom: 20px;
+        }
+        
+        .footer-description {
+            color: #bbb;
+            line-height: 1.6;
+        }
+        
+        .footer-links h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #d4a373;
+        }
+        
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+        
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: #fff;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-icon:hover {
+            background-color: #d4a373;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+        }
+        
+        .footer-bottom p {
+            color: #bbb;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: #fff;
+            margin: 10% auto;
+            padding: 40px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+        
+        .modal h2 {
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            border-bottom: 2px solid #ddd;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            border-bottom: 2px solid #d4a373;
+            color: #d4a373;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Budget Form Styles */
+        .budget-form {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+        
+        .form-title {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            border-color: #d4a373;
+            outline: none;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background-color: #d4a373;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #c69c72;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .budget-categories,
+            .summary-grid,
+            .tips-grid,
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .total-budget {
+                grid-column: span 2;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .budget-categories,
+            .summary-grid,
+            .tips-grid,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .total-budget {
+                grid-column: span 1;
+            }
+            
+            .modal-content {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo">RK Wedding Planner</div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#features">Features</a></li>
+                    <li><a href="index.html#modules">Modules</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="login-btn" id="loginBtn">Login</button>
+        </div>
+    </header>
+
+    <!-- Budget Planning Page -->
+    <section class="planner-page">
+        <div class="container">
+            <div class="page-title">
+                <h1>Budget Planning</h1>
+                <p>Take control of your wedding expenses with our comprehensive budget planning tools. Plan, track, and optimize your spending to create your dream wedding without breaking the bank.</p>
+            </div>
+            
+            <!-- Budget Categories -->
+            <div class="budget-categories">
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('C:/Users/kirthi/Desktop/se/img/2.jpeg')"></div>
+                    <div class="category-content">
+                        <h3>Catering Budget</h3>
+                        <p class="category-description">Plan and calculate your food and beverage expenses. Choose menu options, estimate per-guest costs, and find the perfect balance between quality and affordability.</p>
+                        <a href="catering_cost.html" class="category-btn">Plan Catering Budget</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('C:/Users/kirthi/Desktop/se/img/3.jpeg')"></div>
+                    <div class="category-content">
+                        <h3>Decoration Budget</h3>
+                        <p class="category-description">Calculate costs for floral arrangements, venue décor, lighting, table settings, and other decorative elements to create your perfect wedding atmosphere.</p>
+                        <a href="decoration_budget.html" class="category-btn">Plan Decoration Budget</a>
+                    </div>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-img" style="background-image: url('C:/Users/kirthi/Desktop/se/img/4.jpeg')"></div>
+                    <div class="category-content">
+                        <h3>Wedding Venue Finder</h3>
+                        <p class="category-description">A Wedding Venue Finder is a tool or service that helps couples locate and compare wedding venues based on location, budget, guest capacity, and style preferences.</p>
+                        <a href="Transportation.html" class="category-btn">Plan Transportation Budget</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Budget Summary Section -->
+            <div class="budget-summary">
+                <h2 class="summary-title">Your Budget Summary</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h4>Catering</h4>
+                        <div class="summary-amount">$0</div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <h4>Decoration</h4>
+                        <div class="summary-amount">$0</div>
+                    </div>
+                    
+                    <div class="summary-item">
+                        <h4>Transportation</h4>
+                        <div class="summary-amount">$0</div>
+                    </div>
+                    
+                    <div class="total-budget">
+                        <h4>Total Estimated Budget</h4>
+                        <div class="total-amount">$0</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Overall Budget Setting -->
+            <div class="budget-form">
+                <h3 class="form-title">Set Your Overall Wedding Budget</h3>
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="total_budget">Total Wedding Budget</label>
+                        <input type="number" id="total_budget" name="total_budget" class="form-control" placeholder="Enter your total budget" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="guest_count">Estimated Guest Count</label>
+                        <input type="number" id="guest_count" name="guest_count" class="form-control" placeholder="Enter estimated number of guests" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="wedding_date">Wedding Date</label>
+                        <input type="date" id="wedding_date" name="wedding_date" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Calculate Budget Allocation</button>
+                </form>
+            </div>
+            
+            <!-- Budget Tips Section -->
+            <div class="tips-section">
+                <div class="section-heading">
+                    <h2>Budget Planning Tips</h2>
+                    <p>Expert advice to help you make the most of your wedding budget</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">📊</div>
+                        <h3>The 50-30-20 Rule</h3>
+                        <p>Consider allocating 50% of your budget to venue, catering, and rentals; 30% to attire, photography, and entertainment; and 20% to flowers, décor, stationery, and miscellaneous expenses. This balanced approach ensures you cover all essentials while maintaining flexibility.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">💰</div>
+                        <h3>Hidden Cost Buffer</h3>
+                        <p>Always add a 10-15% buffer to your budget for unexpected expenses. From last-minute guest additions to weather contingency plans, this extra cushion will help you handle surprises without stress.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">🗓️</div>
+                        <h3>Off-Season Savings</h3>
+                        <p>Consider a wedding during off-peak months (typically November through April, excluding holidays). Venues and vendors often offer significant discounts during these periods, sometimes up to 30% less than peak season rates.</p>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">📝</div>
+                        <h3>Itemized Tracking</h3>
+                        <p>Track every expense in detail rather than broad categories. This granular approach helps identify areas where you're overspending and opportunities for potential savings before they become budget issues.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->             
+            <div class="faq-section">                 
+                <div class="section-heading">                     
+                    <h2>Frequently Asked Questions</h2>                     
+                    <p>Common questions about wedding budget planning</p>                 
+                </div>                                  
+                <div class="accordion">                     
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>How do I create a realistic wedding budget?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>Start by determining how much you can afford to spend without going into significant debt. Consider all funding sources (savings, family contributions, etc.) and be honest about these numbers. Research average costs in your area for venues, catering, and key vendors as these usually take the largest portions of your budget. Create a spreadsheet to track all potential expenses, breaking them down into categories and prioritizing what matters most to you. Include a 10-15% contingency fund for unexpected costs, and continuously update your spreadsheet as you make bookings and payments.</p>                         
+                        </div>                     
+                    </div>                                          
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>What percentage of my budget should go to catering?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>Typically, catering costs (including food, beverages, and service) should account for about 25-30% of your total wedding budget. This percentage can vary based on your priorities and guest count. For a formal sit-down dinner with full bar service, you might allocate closer to 40%, while a brunch reception or cocktail-style event might require only 20-25%. Remember that the per-person cost for catering usually ranges from $65-$150 depending on your location, menu complexity, service style, and alcohol offerings. Be sure to clarify whether your catering quotes include service staff, tableware rentals, and gratuity, as these can add significant costs if not included.</p>
+                        </div>                     
+                    </div>                                          
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>How can I save on decoration costs?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>To save on decoration costs, first choose a venue with natural beauty that requires minimal embellishment. Focus your decorating budget on high-impact areas where guests will spend the most time or that will appear in many photos. Consider in-season and locally grown flowers, which are significantly less expensive than out-of-season or exotic blooms. Repurpose ceremony decorations for the reception, and rent decorative items instead of buying them. DIY simple items (like table numbers or welcome signs), but outsource complex projects to avoid stress and potential last-minute costs. Consider non-floral centerpieces like candles, books, or fruit arrangements which can be much less expensive. Finally, research rental companies that specialize in wedding décor, as they often offer package deals for multiple items.</p>                         
+                        </div>                     
+                    </div>                                          
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>What transportation options offer the best value?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>For the best value in wedding transportation, consider booking transportation only for essential moments rather than the entire day. Shuttle services for guests are often more economical than individual luxury vehicles, especially for venues with limited parking. Book vehicles during off-peak hours (avoiding Friday night or Saturday evening rates) and consider hiring transportation for fewer hours by having both ceremony and reception at the same venue. Look into non-traditional options like vintage public buses, trolleys, or even high-end rideshare services which can be more affordable than traditional limos. Book well in advance (6-8 months) and ask about weekday discounts or package deals when multiple vehicles are needed. Finally, don't forget to check insurance and reviews carefully, as reliability is just as important as cost.</p>                         
+                        </div>                     
+                    </div>
+                    
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>How do I handle budget conversations with family members?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>Budget conversations with family require tact and clarity. Start these discussions early in the planning process, ideally before making any major decisions. Schedule a dedicated time for the conversation rather than bringing it up casually. Before meeting, prepare by researching average wedding costs in your area so you can speak knowledgeably. Approach the conversation with gratitude for any contributions they might make, rather than expectations. Be specific about what you're hoping to discuss, whether it's their potential contribution amount or how decisions will be made if they're contributing. Listen to their perspective and be prepared to compromise. Create a shared budget document showing how funds will be allocated, and establish from the beginning who will have final say over different aspects of the wedding. Finally, document any financial agreements to avoid misunderstandings later.</p>                         
+                        </div>                     
+                    </div>
+                    
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>What are the most common hidden wedding costs?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>The most overlooked wedding expenses include service fees and gratuities (often 18-25% on top of catering costs), overtime charges for vendors if your reception runs long, delivery and setup fees for rentals and decorations, cake cutting and corkage fees, postage for invitations (which can be substantial for multi-card suites with RSVP envelopes), alterations for wedding attire (often not included in the garment price), beauty trials for hair and makeup, vendor meals (required for anyone working through dinner), transportation for décor items, welcome bags for out-of-town guests, and marriage license fees. Additional costs that often surprise couples include taxes on services, cleanup fees, restroom rentals for outdoor venues, power generators for remote locations, and weather contingency plans like tents. Always read contracts carefully and ask vendors specifically about any potential additional charges.</p>                         
+                        </div>                     
+                    </div>
+                    
+                    <div class="accordion-item">                         
+                        <div class="accordion-header">                             
+                            <h3>How can I track wedding expenses effectively?</h3>                             
+                            <div class="accordion-icon">+</div>                         
+                        </div>                         
+                        <div class="accordion-content">                             
+                            <p>To track wedding expenses effectively, start with a comprehensive spreadsheet with separate tabs for each category (catering, venue, attire, etc.) and columns for estimated costs, actual costs, deposits paid, balances due, and payment deadlines. Consider using a dedicated wedding budget app or financial tracking tool that lets you categorize expenses and sync with your bank accounts. Keep digital copies of all contracts, receipts, and communications with vendors in organized folders. Use a separate credit card or bank account exclusively for wedding expenses to easily monitor spending. Schedule regular (monthly or bi-weekly) budget check-ins with your

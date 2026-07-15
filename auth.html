@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Planner - Authentication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f7f7;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), 
+                              url('https://source.unsplash.com/random/1920x1080/?wedding');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .container {
+            width: 450px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo h1 {
+            color: #e85a71;
+            font-size: 28px;
+            font-weight: 700;
+        }
+        
+        .logo p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 10px;
+        }
+        
+        .tab-header {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            color: #777;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .tab.active {
+            color: #e85a71;
+            border-bottom: 3px solid #e85a71;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            font-size: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #e85a71;
+            box-shadow: 0 0 0 3px rgba(232, 90, 113, 0.1);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 12px;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #e85a71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            background-color: #d94462;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+        
+        .social-login {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .social-login p {
+            color: #777;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .social-login p:before, .social-login p:after {
+            content: "";
+            position: absolute;
+            height: 1px;
+            width: 30%;
+            background-color: #ddd;
+            top: 50%;
+        }
+
+        .social-login p:before {
+            left: 0;
+        }
+
+        .social-login p:after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .social-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: #f5f5f5;
+            transform: translateY(-3px);
+        }
+        
+        .links {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .links a {
+            color: #e85a71;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .success-message {
+            color: #2ecc71;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .register-form, .forgot-form, .user-type-form {
+            display: none;
+        }
+
+        .password-requirements {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #777;
+        }
+
+        .requirement {
+            margin: 3px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .requirement span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 8px;
+        }
+
+        .requirement.valid span {
+            background-color: #2ecc71;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .remember-me input {
+            margin-right: 8px;
+        }
+
+        .user-type-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .user-type-option {
+            flex: 1;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .user-type-option:hover {
+            border-color: #e85a71;
+        }
+
+        .user-type-option.selected {
+            border-color: #e85a71;
+            background-color: rgba(232, 90, 113, 0.05);
+        }
+
+        .user-type-option img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        .user-type-option h3 {
+            font-size: 16px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .user-type-option p {
+            font-size: 12px;
+            color: #777;
+        }
+
+        /* Loading spinner for buttons */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s linear infinite;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            margin-top: -10px;
+            margin-left: -10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .btn.loading .spinner {
+            display: block;
+        }
+
+        .btn.loading span {
+            visibility: hidden;
+        }
+
+        /* Email verification code input */
+        .verification-code {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .verification-code input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .verification-code input:focus {
+            border-color: #e85a71;
+            outline: none;
+        }
+
+        /* Form animation */
+        .form-anim {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>Wedding Planner</h1>
+            <p>Cost Efficient & Customized Planning</p>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="login-form" class="login-form">
+            <div class="form-group">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="login-password">Password</label>
+                <input type="password" id="login-password" class="form-control" placeholder="Enter your password" required>
+                <div id="login-error" class="error-message"></div>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="links">
+                <p>Don't have an account? <a class="toggle-form" id="show-register">Register now</a></p>
+                <p style="margin-top: 10px;"><a href="#" id="forgot-password">Forgot password?</a></p>
+            </div>
+        </form>
+        
+        <!-- Register Form -->
+        <form id="register-form" class="register-form">
+            <div class="form-group">
+                <label for="register-name">Full Name</label>
+                <input type="text" id="register-name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="register-email">Email</label>
+                <input type="email" id="register-email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label for="register-password">Password</label>
+                <input type="password" id="register-password" class="form-control" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="register-confirm">Confirm Password</label>
+                <input type="password" id="register-confirm" class="form-control" placeholder="Confirm your password" required>
+                <div id="register-error" class="error-message"></div>
+                <div id="register-success" class="success-message"></div>
+            </div>
+            <button type="submit" class="btn">Register</button>
+            <div class="links">
+                <p>Already have an account? <a class="toggle-form" id="show-login">Login</a></p>
+            </div>
+            <div class="form-group">
+                <label for="register-role">Select Role</label>
+                <select id="register-role" class="form-control" required>
+                    <option value="">Choose role</option>
+                    <option value="admin">Admin</option>
+                    <option value="vendor">Vendor</option>
+                    <option value="user">User</option>
+                </select>
+            </div>
+        </form>
+    </div>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let users = [
+        { email: "admin@wp.com", password: "admin123", name: "Admin", role: "admin" },
+        { email: "vendor@wp.com", password: "vendor123", name: "Vendor", role: "vendor" },
+        { email: "user@wp.com", password: "user123", name: "User", role: "user" },
+      ];
+
+      const loginForm = document.getElementById("login-form");
+      const registerForm = document.getElementById("register-form");
+      const showRegister = document.getElementById("show-register");
+      const showLogin = document.getElementById("show-login");
+      const forgotPassword = document.getElementById("forgot-password");
+
+      showRegister.addEventListener("click", () => {
+        loginForm.style.display = "none";
+        registerForm.style.display = "block";
+      });
+
+      showLogin.addEventListener("click", () => {
+        registerForm.style.display = "none";
+        loginForm.style.display = "block";
+      });
+
+      loginForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
+        const loginError = document.getElementById("login-error");
+
+        const user = users.find(u => u.email === email && u.password === password);
+
+        if (user) {
+          localStorage.setItem("currentUser", JSON.stringify({
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            isLoggedIn: true
+          }));
+
+          loginError.style.display = "none";
+          loginError.textContent = "Login successful! Redirecting...";
+          loginError.style.color = "#2ecc71";
+          loginError.style.display = "block";
+
+          setTimeout(function () {
+            if (user.role === "admin") {
+              window.location.href = "index.html";
+            } else if (user.role === "vendor") {
+              window.location.href = "index.html";
+            } else {
+              window.location.href = "index.html";
+            }
+          }, 1500);
+        } else {
+          loginError.textContent = "Invalid email or password. Please try again.";
+          loginError.style.display = "block";
+        }
+      });
+
+      registerForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const name = document.getElementById("register-name").value.trim();
+        const email = document.getElementById("register-email").value.trim();
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("register-confirm").value;
+        const role = document.getElementById("register-role").value;
+        const registerError = document.getElementById("register-error");
+        const registerSuccess = document.getElementById("register-success");
+
+        if (password !== confirmPassword) {
+          registerError.textContent = "Passwords do not match.";
+          registerError.style.display = "block";
+          registerSuccess.style.display = "none";
+          return;
+        }
+
+        if (!role) {
+          registerError.textContent = "Please select a role.";
+          registerError.style.display = "block";
+          registerSuccess.style.display = "none";
+          return;
+        }
+
+        if (users.some(u => u.email === email)) {
+          registerError.textContent = "This email is already registered.";
+          registerError.style.display = "block";
+          registerSuccess.style.display = "none";
+          return;
+        }
+
+        users.push({ name, email, password, role });
+
+        registerForm.reset();
+        registerError.style.display = "none";
+        registerSuccess.textContent = "Registration successful! You can now login.";
+        registerSuccess.style.display = "block";
+
+        setTimeout(function () {
+          registerForm.style.display = "none";
+          loginForm.style.display = "block";
+          registerSuccess.style.display = "none";
+        }, 2000);
+      });
+
+      forgotPassword.addEventListener("click", function (e) {
+        e.preventDefault();
+        const email = document.getElementById("login-email").value.trim();
+        const loginError = document.getElementById("login-error");
+
+        if (!email) {
+          loginError.textContent = "Please enter your email address first.";
+          loginError.style.display = "block";
+          return;
+        }
+
+        loginError.style.color = "#2ecc71";
+        loginError.textContent = "Password reset instructions have been sent to your email.";
+        loginError.style.display = "block";
+      });
+    });
+  </script>
+</body>
+</html>

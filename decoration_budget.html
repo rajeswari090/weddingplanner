@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Efficient Customized Wedding Planner</title>
+    <style>
+        :root {
+            --primary: #FF6B8B;
+            --secondary: #FFB6C1;
+            --accent: #8B008B;
+            --light: #FFF5F7;
+            --dark: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 16px;
+            color: var(--dark);
+            opacity: 0.8;
+        }
+        
+        .planner-section {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .decoration-options {
+            flex: 3;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+        }
+        
+        .budget-summary {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            max-width: 350px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .decoration-category {
+            margin-bottom: 30px;
+        }
+        
+        .category-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .decoration-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .decoration-item {
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: #ffffff;
+        }
+        
+        .decoration-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .decoration-item.selected {
+            border: 3px solid var(--primary);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .item-details {
+            padding: 15px;
+        }
+        
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .item-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .select-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .select-btn:hover {
+            background-color: var(--accent);
+        }
+        
+        .selected .select-btn {
+            background-color: var(--accent);
+        }
+        
+        .budget-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .budget-details {
+            margin-bottom: 20px;
+        }
+        
+        .budget-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px dashed #e6e6e6;
+        }
+        
+        .budget-item:last-child {
+            border-bottom: none;
+        }
+        
+        .total-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--secondary);
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--accent);
+        }
+        
+        .save-print {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .save-btn, .print-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .save-btn {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .save-btn:hover {
+            background-color: #6e006e;
+        }
+        
+        .print-btn {
+            background-color: #f0f0f0;
+            color: var(--dark);
+        }
+        
+        .print-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .client-info {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e6e6e6;
+            border-radius: 5px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 768px) {
+            .planner-section {
+                flex-direction: column;
+            }
+            
+            .budget-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">Cost Efficient Customized Wedding Planner</div>
+            <div class="tagline">Create your dream wedding within your budget</div>
+        </header>
+        
+        <section class="client-info">
+            <h2 class="section-title">Client Information</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="client-name">Client Name</label>
+                    <input type="text" id="client-name" class="form-input" placeholder="Enter client name">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="wedding-date">Wedding Date</label>
+                    <input type="date" id="wedding-date" class="form-input">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="venue">Venue</label>
+                    <input type="text" id="venue" class="form-input" placeholder="Enter venue details">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="guests">Number of Guests</label>
+                    <input type="number" id="guests" class="form-input" placeholder="Enter number of guests">
+                </div>
+            </div>
+        </section>
+        
+        <div class="planner-section">
+            <div class="decoration-options">
+                <h2 class="section-title">Select Decoration Items</h2>
+                
+                <!-- Entrance & Welcome Area -->
+                <div class="decoration-category">
+                    <h3 class="category-title">Entrance & Welcome Area</h3>
+                    <div class="decoration-items">
+                        <div class="decoration-item" data-category="entrance" data-id="entrance1" data-price="15000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\5.jpeg" alt="Floral Gateway Arch" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Floral Gateway Arch</h4>
+                                <div class="item-price">₹15,000</div>
+                                <p class="item-description">Elegant floral arch with fresh seasonal flowers and draping fabric.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="entrance" data-id="entrance2" data-price="22000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\6.jpg" alt="Royal Entrance Setup" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Royal Entrance Setup</h4>
+                                <div class="item-price">₹22,000</div>
+                                <p class="item-description">Traditional elephant statues, rangoli, and flower petal pathway with diyas.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="entrance" data-id="entrance3" data-price="12000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\7.jpeg" alt="Contemporary Welcome Area" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Contemporary Welcome Area</h4>
+                                <div class="item-price">₹12,000</div>
+                                <p class="item-description">Modern geometric structures with minimal floral arrangements and LED lighting.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="entrance" data-id="entrance4" data-price="18500">
+                            <img src="C:\Users\kirthi\Desktop\se\img\8.jpeg" alt="Traditional Doli Entry" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Traditional Doli Entry</h4>
+                                <div class="item-price">₹18,500</div>
+                                <p class="item-description">Beautiful decorated palanquin with floral arrangements and traditional elements.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Mandap & Stage Decoration -->
+                <div class="decoration-category">
+                    <h3 class="category-title">Mandap & Stage Decoration</h3>
+                    <div class="decoration-items">
+                        <div class="decoration-item" data-category="mandap" data-id="mandap1" data-price="45000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\9.jpg" alt="Traditional Mandap" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Traditional Mandap</h4>
+                                <div class="item-price">₹45,000</div>
+                                <p class="item-description">Classic four-pillar mandap with marigold and jasmine flower decorations.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="mandap" data-id="mandap2" data-price="65000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\10.jpg" alt="Luxury Crystal Mandap" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Luxury Crystal Mandap</h4>
+                                <div class="item-price">₹65,000</div>
+                                <p class="item-description">Opulent mandap with crystal hangings, premium flowers, and silk drapes.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="mandap" data-id="mandap3" data-price="35000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\11.jpg" alt="Garden Theme Mandap" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Garden Theme Mandap</h4>
+                                <div class="item-price">₹35,000</div>
+                                <p class="item-description">Natural-looking mandap with green foliage, white flowers, and wooden elements.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="mandap" data-id="mandap4" data-price="55000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\12.avif" alt="Royal Rajasthani Mandap" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Royal Rajasthani Mandap</h4>
+                                <div class="item-price">₹55,000</div>
+                                <p class="item-description">Rich cultural Rajasthani-style mandap with vibrant colors, mirrors, and traditional art elements.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Table & Seating Decor -->
+                <div class="decoration-category">
+                    <h3 class="category-title">Table & Seating Decor</h3>
+                    <div class="decoration-items">
+                        <div class="decoration-item" data-category="seating" data-id="seating1" data-price="25000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\13.jpg" alt="Classic Round Tables" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Classic Round Tables</h4>
+                                <div class="item-price">₹25,000</div>
+                                <p class="item-description">10 round tables with elegant centerpieces, premium table linens, and Chiavari chairs.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="seating" data-id="seating2" data-price="35000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\14.webp" alt="Royal Dining Setup" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Royal Dining Setup</h4>
+                                <div class="item-price">₹35,000</div>
+                                <p class="item-description">Luxurious long tables with gold accents, candelabras, and velvet seating.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="seating" data-id="seating3" data-price="18000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\15.jpeg" alt="Minimalist Seating" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Minimalist Seating</h4>
+                                <div class="item-price">₹18,000</div>
+                                <p class="item-description">Contemporary seating with clean lines, small floral accents, and ambient lighting.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="seating" data-id="seating4" data-price="30000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\16.jpeg" alt="Traditional Baithak Style" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Traditional Baithak Style</h4>
+                                <div class="item-price">₹30,000</div>
+                                <p class="item-description">Floor seating with low tables, colorful cushions, drapes, and traditional Indian theme elements.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lighting -->
+                <div class="decoration-category">
+                    <h3 class="category-title">Lighting</h3>
+                    <div class="decoration-items">
+                        <div class="decoration-item" data-category="lighting" data-id="lighting1" data-price="20000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\17.jpeg" alt="Fairy Light Canopy" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Fairy Light Canopy</h4>
+                                <div class="item-price">₹20,000</div>
+                                <p class="item-description">Dreamy ceiling of warm fairy lights creating a starry effect over the venue.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="lighting" data-id="lighting2" data-price="32000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\18.jpeg" alt="Premium LED Lighting Package" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Premium LED Lighting Package</h4>
+                                <div class="item-price">₹32,000</div>
+                                <p class="item-description">Complete venue lighting with programmable LEDs, spotlights, and mood lighting.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="lighting" data-id="lighting3" data-price="15000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\19.jpeg" alt="Traditional Lanterns & Diyas" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Traditional Lanterns & Diyas</h4>
+                                <div class="item-price">₹15,000</div>
+                                <p class="item-description">Elegant arrangement of traditional brass lanterns, diyas, and candles throughout venue.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        
+                        <div class="decoration-item" data-category="lighting" data-id="lighting4" data-price="28000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\20.jpg" alt="Chandelier Installation" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Chandelier Installation</h4>
+                                <div class="item-price">₹28,000</div>
+                                <p class="item-description">Stunning array of crystal and floral chandeliers suspended from the ceiling for luxurious ambiance.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- backdrop -->
+                <div class="decoration-category">
+                    <h3 class="category-title">Backdrop</h3>
+                    <div class="decoration-items">
+                        
+                        <div class="decoration-item" data-category="backdrop" data-id="backdrop3" data-price="12000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\21.jpeg" alt="Vintage Frames Setup" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Vintage Frames Setup</h4>
+                                <div class="item-price">₹12,000</div>
+                                <p class="item-description">Collection of ornate frames with floral elements creating unique photo opportunities.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                        <div class="decoration-item" data-category="backdrop" data-id="backdrop4" data-price="18000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\22.jpeg" alt="Floral Wall Backdrop" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Floral Wall Backdrop</h4>
+                                <div class="item-price">₹18,000</div>
+                                <p class="item-description">Lush floral wall with mixed blooms and greenery for a vibrant photo backdrop.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+
+                        <div class="decoration-item" data-category="backdrop" data-id="backdrop8" data-price="25000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\23.jpg" alt="Backdrop Lighting Structure" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Backdrop Lighting Structure</h4>
+                                <div class="item-price">₹25,000</div>
+                                <p class="item-description">Sturdy frame with integrated lighting fixtures to enhance backdrop aesthetics.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+
+                        <div class="decoration-item" data-category="backdrop" data-id="backdrop10" data-price="23000">
+                            <img src="C:\Users\kirthi\Desktop\se\img\24.jpg" alt="Hanging Lantern Backdrop" class="item-image">
+                            <div class="item-details">
+                                <h4 class="item-name">Hanging Lantern Backdrop</h4>
+                                <div class="item-price">₹23,000</div>
+                                <p class="item-description">Backdrop decorated with hanging lanterns and soft glowing lights for a warm ambiance.</p>
+                                <button class="select-btn">Select</button>
+                            </div>
+                        </div>
+                    </div>
+            
+            <div class="budget-summary">
+                <h2 class="section-title">Budget Summary</h2>
+                <div class="budget-details" id="budget-details">
+                    <!-- This will be filled dynamically -->
+                    <div class="budget-item">
+                        <span>No items selected</span>
+                        <span>₹0</span>
+                    </div>
+                </div>
+                
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Total Budget:</span>
+                        <span id="total-budget">₹0</span>
+                    </div>
+                </div>
+                
+                <div class="save-print">
+                    <button class="save-btn" id="save-btn">Save Quote</button>
+                    <button class="print-btn" id="print-btn">Print</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Store selected items
+            const selectedItems = {
+                entrance: null,
+                mandap: null,
+                seating: null,
+                lighting: null,
+                backdrop: null
+            };
+            
+            // Format price to Indian Rupee format
+            function formatPrice(price) {
+                return '₹' + price.toLocaleString('en-IN');
+            }
+            
+            // Update budget summary
+            function updateBudget() {
+                const budgetDetails = document.getElementById('budget-details');
+                const totalBudget = document.getElementById('total-budget');
+                
+                // Clear current budget details
+                budgetDetails.innerHTML = '';
+                
+                // Calculate total
+                let total = 0;
+                let hasItems = false;
+                
+                for (const category in selectedItems) {
+                    if (selectedItems[category]) {
+                        const item = selectedItems[category];
+                        total += parseInt(item.price);
+                        
+                        // Add to budget details
+                        const budgetItem = document.createElement('div');
+                        budgetItem.className = 'budget-item';
+                        budgetItem.innerHTML = `
+                            <span>${item.name}</span>
+                            <span>${formatPrice(parseInt(item.price))}</span>
+                        `;
+                        budgetDetails.appendChild(budgetItem);
+                        hasItems = true;
+                    }
+                }
+                
+                // Show empty state if no items selected
+                if (!hasItems) {
+                    const emptyItem = document.createElement('div');
+                    emptyItem.className = 'budget-item';
+                    emptyItem.innerHTML = `
+                        <span>No items selected</span>
+                        <span>₹0</span>
+                    `;
+                    budgetDetails.appendChild(emptyItem);
+                }
+                
+                // Update total
+                totalBudget.textContent = formatPrice(total);
+            }
+            
+            // Handle selection of items
+            const decorationItems = document.querySelectorAll('.decoration-item');
+            
+            decorationItems.forEach(item => {
+                const selectBtn = item.querySelector('.select-btn');
+                
+                selectBtn.addEventListener('click', function() {
+                    const category = item.dataset.category;
+                    const id = item.dataset.id;
+                    const price = item.dataset.price;
+                    const name = item.querySelector('.item-name').textContent;
+                    
+                    // Remove selected class from other items in the same category
+                    document.querySelectorAll(`.decoration-item[data-category="${category}"]`).forEach(categoryItem => {
+                        categoryItem.classList.remove('selected');
+                        categoryItem.querySelector('.select-btn').textContent = 'Select';
+                    });
+                    
+                    // If this was already selected, deselect it
+                    if (selectedItems[category] && selectedItems[category].id === id) {
+                        selectedItems[category] = null;
+                    } else {
+                        // Otherwise, select this item
+                        item.classList.add('selected');
+                        selectBtn.textContent = 'Selected';
+                        selectedItems[category] = {
+                            id: id,
+                            name: name,
+                            price: price
+                        };
+                    }
+                    
+                    // Update budget
+                    updateBudget();
+                });
+            });
+            
+            // Print functionality
+            document.getElementById('print-btn').addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Save Quote functionality
+            document.getElementById('save-btn').addEventListener('click', function() {
+                const clientName = document.getElementById('client-name').value;
+                const weddingDate = document.getElementById('wedding-date').value;
+                
+                if (!clientName) {
+                    alert('Please enter client name before saving the quote');
+                    return;
+                }
+                
+                alert('Quote saved successfully for ' + clientName + '!');
+                // In a real application, this would connect to a backend to save the quote
+            });
+        });
+    </script>
+</body>
+</html>

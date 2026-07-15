@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Venue Finder</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f8e6e6 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        header h1 {
+            color: #d64161;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .form-section {
+            margin-bottom: 25px;
+        }
+        
+        .form-section h3 {
+            color: #d64161;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f8e6e6;
+            padding-bottom: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: #d64161;
+            outline: none;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+        
+        .checkbox-item input {
+            margin-right: 5px;
+        }
+        
+        .budget-slider {
+            width: 100%;
+        }
+        
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -15px;
+        }
+        
+        .col {
+            padding: 0 15px;
+            flex: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .col {
+                flex: 0 0 100%;
+                margin-bottom: 15px;
+            }
+        }
+        
+        button {
+            background: #d64161;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: 500;
+        }
+        
+        button:hover {
+            background: #c13556;
+        }
+        
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .venue-results {
+            margin-top: 40px;
+        }
+        
+        .venue-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .venue-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .venue-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .venue-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .venue-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .venue-card:hover .venue-image img {
+            transform: scale(1.05);
+        }
+        
+        .venue-info {
+            padding: 20px;
+        }
+        
+        .venue-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .venue-location {
+            color: #666;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .venue-location svg {
+            margin-right: 5px;
+            color: #d64161;
+        }
+        
+        .venue-features {
+            margin: 15px 0;
+        }
+        
+        .feature-badge {
+            display: inline-block;
+            background: #f8e6e6;
+            color: #d64161;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .venue-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #d64161;
+            margin-top: 15px;
+        }
+        
+        .venue-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn-compare {
+            background: transparent;
+            color: #d64161;
+            border: 1px solid #d64161;
+        }
+        
+        .btn-compare:hover {
+            background: #f8e6e6;
+        }
+        
+        .compare-btn, .book-btn {
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .book-btn {
+            background: #d64161;
+            color: white;
+        }
+        
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 33.33%;
+            position: relative;
+        }
+        
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: #ddd;
+            z-index: 0;
+        }
+        
+        .step.active:not(:last-child)::after {
+            background: #d64161;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ddd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step.active .step-number {
+            background: #d64161;
+        }
+        
+        .step-title {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .step.active .step-title {
+            color: #d64161;
+            font-weight: 500;
+        }
+        
+        .venue-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            color: #ffc107;
+            margin-right: 5px;
+        }
+        
+        .review-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* New styles for recommendations */
+        .recommendations {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+        
+        .recommendations h5 {
+            color: #d64161;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .recommendation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .recommendation-card {
+            background: #f8f8f8;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .recommendation-image {
+            height: 100px;
+            overflow: hidden;
+        }
+        
+        .recommendation-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .recommendation-info {
+            padding: 10px;
+        }
+        
+        .recommendation-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .recommendation-type {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            overflow: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 800px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: fadeIn 0.3s;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f8e6e6;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-title {
+            color: #d64161;
+            font-size: 1.5rem;
+        }
+        
+        .modal-close {
+            color: #aaa;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal-close:hover {
+            color: #d64161;
+        }
+        
+        .modal-body {
+            margin-bottom: 20px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .modal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .detail-icon {
+            margin-right: 10px;
+            color: #d64161;
+            font-size: 1.2rem;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            margin-right: 5px;
+        }
+        
+        .booking-confirmation {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .booking-confirmation h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .booking-details {
+            margin-top: 15px;
+        }
+        
+        .booking-details div {
+            margin-bottom: 8px;
+        }
+        
+        .booking-details strong {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Perfect Venue Finder</h1>
+            <p>Let us help you find the ideal venue for your special day</p>
+        </header>
+        
+        <div class="progress-indicator">
+            <div class="step active">
+                <div class="step-number">1</div>
+                <div class="step-title">Basic Information</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-title">Venue Requirements</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-title">Recommendations</div>
+            </div>
+        </div>
+
+        <div id="step1" class="form-container fade-in">
+            <div class="form-section">
+                <h3>Tell Us About Your Wedding</h3>
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="bride-name">Bride's Name</label>
+                            <input type="text" id="bride-name" class="form-control" placeholder="Enter bride's name">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="groom-name">Groom's Name</label>
+                            <input type="text" id="groom-name" class="form-control" placeholder="Enter groom's name">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="wedding-date">Wedding Date</label>
+                            <input type="date" id="wedding-date" class="form-control">
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="form-group">
+                            <label for="guest-count">Expected Number of Guests</label>
+                            <input type="number" id="guest-count" class="form-control" placeholder="Approximate guest count" min="10" max="2000">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="location">Preferred City/Region</label>
+                    <select id="location" class="form-control">
+                        <option value="">Select city/region</option>
+                        <option value="delhi">Delhi NCR</option>
+                        <option value="mumbai">Mumbai</option>
+                        <option value="bangalore">Bangalore</option>
+                        <option value="hyderabad">Hyderabad</option>
+                        <option value="chennai">Chennai</option>
+                        <option value="kolkata">Kolkata</option>
+                        <option value="jaipur">Jaipur</option>
+                        <option value="goa">Goa</option>
+                        <option value="udaipur">Udaipur</option>
+                        <option value="kerala">Kerala</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-email">Contact Email</label>
+                    <input type="email" id="contact-email" class="form-control" placeholder="Your email address">
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-phone">Contact Phone</label>
+                    <input type="tel" id="contact-phone" class="form-control" placeholder="Your phone number">
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button onclick="nextStep(1)">Continue to Venue Requirements</button>
+            </div>
+        </div>
+        
+        <div id="step2" class="form-container hidden">
+            <div class="form-section">
+                <h3>Venue Requirements</h3>
+                
+                <div class="form-group">
+                    <label for="venue-type">Venue Type (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="banquet-hall" name="venue-type" value="banquet-hall">
+                            <label for="banquet-hall">Banquet Hall</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="hotel" name="venue-type" value="hotel">
+                            <label for="hotel">Hotel</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="resort" name="venue-type" value="resort">
+                            <label for="resort">Resort</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="garden" name="venue-type" value="garden">
+                            <label for="garden">Garden/Outdoor</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="farmhouse" name="venue-type" value="farmhouse">
+                            <label for="farmhouse">Farmhouse</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="palace" name="venue-type" value="palace">
+                            <label for="palace">Heritage/Palace</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="budget-range">Budget Range (in Rupees)</label>
+                    <select id="budget-range" class="form-control">
+                        <option value="">Select budget range</option>
+                        <option value="budget1">Under ₹2,00,000</option>
+                        <option value="budget2">₹2,00,000 - ₹5,00,000</option>
+                        <option value="budget3">₹5,00,000 - ₹10,00,000</option>
+                        <option value="budget4">₹10,00,000 - ₹20,00,000</option>
+                        <option value="budget5">Above ₹20,00,000</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Required Amenities (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="catering" name="amenities" value="catering">
+                            <label for="catering">In-house Catering</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="decoration" name="amenities" value="decoration">
+                            <label for="decoration">Decoration</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="parking" name="amenities" value="parking">
+                            <label for="parking">Ample Parking</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="accommodation" name="amenities" value="accommodation">
+                            <label for="accommodation">Accommodation</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="dj" name="amenities" value="dj">
+                            <label for="dj">DJ/Music</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="alcohol" name="amenities" value="alcohol">
+                            <label for="alcohol">Alcohol Permitted</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="wedding-style">Wedding Style</label>
+                    <select id="wedding-style" class="form-control">
+                        <option value="">Select wedding style</option>
+                        <option value="traditional">Traditional</option>
+                        <option value="modern">Modern/Contemporary</option>
+                        <option value="destination">Destination Wedding</option>
+                        <option value="rustic">Rustic/Bohemian</option>
+                        <option value="luxury">Luxury/Extravagant</option>
+                        <option value="intimate">Intimate/Small</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="additional-requirements">Any Additional Requirements</label>
+                    <textarea id="additional-requirements" class="form-control" rows="3" placeholder="Please mention any specific requirements or preferences"></textarea>
+                </div>
+            </div>
+            
+            <div class="btn-container">
+                <button onclick="prevStep(2)" style="background: transparent; color: #d64161; border: 1px solid #d64161; margin-right: 10px;">Previous</button>
+                <button onclick="showRecommendations()">View Recommendations</button>
+            </div>
+        </div>
+        
+        <div id="step3" class="form-container hidden">
+            <div class="form-section">
+                <h3>Recommended Venues</h3>
+                <p>Based on your preferences, we've found these perfect venues for your special day:</p>
+                
+                <div class="venue-grid">
+<div class="btn-container" id="compareNowContainer" style="display:none;">
+  <button onclick="showCompareModal()">Compare Selected Venues</button>
+</div>
+
+                    <!-- Delhi Venues -->
+<div class="venue-card" data-location="delhi">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\25.jpg" alt="Taj Palace Garden">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Taj Palace Garden</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(156 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Delhi NCR, Diplomatic Enclave
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Luxury Hotel</span>
+            <span class="feature-badge">Outdoor Garden</span>
+            <span class="feature-badge">Accommodation</span>
+        </div>
+        <p>An opulent 5-star hotel featuring stunning outdoor gardens and palatial ballrooms. Perfect for grand celebrations.</p>
+        <div class="venue-price">₹12,00,000 - ₹18,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Taj Palace Garden')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="delhi">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\26.webp" alt="The Leela Palace">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">The Leela Palace</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(142 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Delhi NCR, Chanakyapuri
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">5-Star Hotel</span>
+            <span class="feature-badge">Royal Ballrooms</span>
+            <span class="feature-badge">Luxury Suites</span>
+        </div>
+        <p>Experience royal opulence with grand ballrooms and exquisite interiors perfect for lavish wedding celebrations.</p>
+        <div class="venue-price">₹15,00,000 - ₹22,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('The Leela Palace')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Hyderabad Venues -->
+<div class="venue-card" data-location="hyderabad">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\27.jpeg" alt="Taj Falaknuma Palace">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Taj Falaknuma Palace</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(118 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Hyderabad, Engine Bowli
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Heritage Palace</span>
+            <span class="feature-badge">Royal Décor</span>
+            <span class="feature-badge">Luxury Accommodation</span>
+        </div>
+        <p>A 19th-century palace turned luxury hotel offering royal Nizam heritage experience with stunning views of the city.</p>
+        <div class="venue-price">₹18,00,000 - ₹30,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Taj Falaknuma Palace')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="hyderabad">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\28.jpg" alt="Novotel HICC">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Novotel HICC</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★☆</div>
+            <span class="review-count">(96 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Hyderabad, HITEC City
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Conference Center</span>
+            <span class="feature-badge">Modern Amenities</span>
+            <span class="feature-badge">Business District</span>
+        </div>
+        <p>A sleek modern venue with state-of-the-art facilities and spacious ballrooms for contemporary weddings.</p>
+        <div class="venue-price">₹8,00,000 - ₹14,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Novotel HICC')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Chennai Venues -->
+<div class="venue-card" data-location="chennai">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\29.avif" alt="ITC Grand Chola">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">ITC Grand Chola</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(134 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Chennai, Guindy
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Luxury Hotel</span>
+            <span class="feature-badge">Palatial Architecture</span>
+            <span class="feature-badge">Multiple Venues</span>
+        </div>
+        <p>A magnificent tribute to Southern India's grand Chola dynasty with opulent ballrooms and world-class amenities.</p>
+        <div class="venue-price">₹12,00,000 - ₹20,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('ITC Grand Chola')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="chennai">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\30.jpg" alt="Leela Palace Chennai">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Leela Palace Chennai</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(111 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Chennai, MRC Nagar
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Sea View</span>
+            <span class="feature-badge">5-Star Luxury</span>
+            <span class="feature-badge">Beachfront Property</span>
+        </div>
+        <p>A seaside luxury hotel offering magnificent views of the Bay of Bengal with elegant ballrooms and gardens.</p>
+        <div class="venue-price">₹10,00,000 - ₹18,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Leela Palace Chennai')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Kolkata Venues -->
+<div class="venue-card" data-location="kolkata">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\31.jpg" alt="ITC Sonar">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">ITC Sonar</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(98 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Kolkata, Science City Area
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Modern Luxury</span>
+            <span class="feature-badge">Water Bodies</span>
+            <span class="feature-badge">Banquet Halls</span>
+        </div>
+        <p>A modern luxury hotel with beautiful water bodies and lush gardens creating a serene oasis in the heart of the city.</p>
+        <div class="venue-price">₹9,00,000 - ₹15,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('ITC Sonar')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="kolkata">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\32.jpg" alt="Taj Bengal">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Taj Bengal</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(103 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Kolkata, Alipore
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Colonial Architecture</span>
+            <span class="feature-badge">Classic Elegance</span>
+            <span class="feature-badge">Heritage Property</span>
+        </div>
+        <p>A classic luxury hotel combining Bengali culture with colonial architecture, located near the Alipore Zoological Gardens.</p>
+        <div class="venue-price">₹8,00,000 - ₹14,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Taj Bengal')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Jaipur Venues -->
+<div class="venue-card" data-location="jaipur">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\33.jpeg" alt="Royal Heritage Haveli">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Royal Heritage Haveli</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(124 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Jaipur, Rajasthan
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Heritage Palace</span>
+            <span class="feature-badge">Courtyard</span>
+            <span class="feature-badge">Accommodation</span>
+        </div>
+        <p>An exquisite heritage property offering royal Rajasthani experience with beautiful courtyards and architectural grandeur.</p>
+        <div class="venue-price">₹8,00,000 - ₹15,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Royal Heritage Haveli')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="jaipur">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\34.jpg" alt="Fairmont Jaipur">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Fairmont Jaipur</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(136 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Jaipur, Kukas
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Palatial Resort</span>
+            <span class="feature-badge">Royal Décor</span>
+            <span class="feature-badge">Mountain Views</span>
+        </div>
+        <p>A magnificent palace-like resort combining Rajput and Mughal architectural elements with modern luxury and royal hospitality.</p>
+        <div class="venue-price">₹12,00,000 - ₹20,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Fairmont Jaipur')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Goa Venues -->
+<div class="venue-card" data-location="goa">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\35.jpeg" alt="Serene Beach Resort">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Serene Beach Resort</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★☆</div>
+            <span class="review-count">(92 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Goa, Calangute
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Beach Resort</span>
+            <span class="feature-badge">Sea View</span>
+            <span class="feature-badge">Beach Ceremony</span>
+        </div>
+        <p>A beautiful beachfront resort offering stunning sunset views and a perfect setting for a beach wedding with tropical vibes.</p>
+        <div class="venue-price">₹5,00,000 - ₹12,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Serene Beach Resort')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="goa">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\36.jpeg" alt="Taj Fort Aguada">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Taj Fort Aguada</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(128 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Goa, Sinquerim Beach
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Heritage Property</span>
+            <span class="feature-badge">Beachfront</span>
+            <span class="feature-badge">Portuguese Architecture</span>
+        </div>
+        <p>A 16th-century Portuguese fort transformed into a luxury resort with panoramic views of the Arabian Sea.</p>
+        <div class="venue-price">₹7,00,000 - ₹14,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Taj Fort Aguada')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Udaipur Venues -->
+<div class="venue-card" data-location="udaipur">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\37.jpg" alt="Taj Lake Palace">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Taj Lake Palace</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(167 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Udaipur, Lake Pichola
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Floating Palace</span>
+            <span class="feature-badge">Royal Heritage</span>
+            <span class="feature-badge">Lake Views</span>
+        </div>
+        <p>A magnificent white marble palace floating on Lake Pichola, offering one of the most romantic wedding venues in the world.</p>
+        <div class="venue-price">₹20,00,000 - ₹35,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Taj Lake Palace')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="udaipur">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\38.jpeg" alt="The Oberoi Udaivilas">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">The Oberoi Udaivilas</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(143 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Udaipur, Lake Pichola
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Luxury Resort</span>
+            <span class="feature-badge">Palatial Architecture</span>
+            <span class="feature-badge">Lakeside Gardens</span>
+        </div>
+        <p>A spectacular luxury resort inspired by the grandeur of Mewar's royal residences with beautiful gardens and lake views.</p>
+        <div class="venue-price">₹18,00,000 - ₹30,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('The Oberoi Udaivilas')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<!-- Kerala Venues -->
+<div class="venue-card" data-location="kerala">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\39.jpg" alt="Kumarakom Lake Resort">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">Kumarakom Lake Resort</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(114 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Kerala, Kumarakom
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Backwater Resort</span>
+            <span class="feature-badge">Heritage Villas</span>
+            <span class="feature-badge">Lakeside Setting</span>
+        </div>
+        <p>A serene backwater resort featuring traditional Kerala architecture with luxury amenities for an unforgettable tropical wedding.</p>
+        <div class="venue-price">₹6,00,000 - ₹12,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('Kumarakom Lake Resort')">Book Now</button>
+        </div>
+    </div>
+</div>
+
+<div class="venue-card" data-location="kerala">
+    <div class="venue-image">
+        <img src="C:\Users\kirthi\Desktop\se\img\40.jpeg" alt="The Leela Kovalam">
+    </div>
+    <div class="venue-info">
+        <h4 class="venue-name">The Leela Kovalam</h4>
+        <div class="venue-rating">
+            <div class="stars">★★★★★</div>
+            <span class="review-count">(106 reviews)</span>
+        </div>
+        <div class="venue-location">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Kerala, Kovalam
+        </div>
+        <div class="venue-features">
+            <span class="feature-badge">Cliff-top Resort</span>
+            <span class="feature-badge">Beach Access</span>
+            <span class="feature-badge">Infinity Pool</span>
+        </div>
+        <p>A luxury cliff-top resort offering breathtaking views of the Arabian Sea and pristine beaches for a gorgeous beach wedding.</p>
+        <div class="venue-price">₹8,00,000 - ₹15,00,000</div>
+        <div class="venue-actions">
+            <button class="compare-btn btn-compare">Add to Compare</button>
+            <button class="book-btn" onclick="showBookingConfirmation('The Leela Kovalam')">Book Now</button>
+        </div>
+    </div>
+</div>
+            
+            <div class="btn-container">
+                <button onclick="prevStep(3)" style="background: transparent; color: #d64161; border: 1px solid #d64161; margin-right: 10px;">Back to Requirements</button>
+                <button onclick="backToStart()">Start New Search</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Recommendation Details Modal -->
+    <div id="recommendationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="recommendationTitle">Recommendation Details</h3>
+                <span class="modal-close" onclick="closeModal('recommendationModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="recommendationImage" src="/api/placeholder/800/500" alt="Recommendation">
+                </div>
+                <h4 id="recommendationType">Type: Venue Space</h4>
+                <p id="recommendationDescription">Description loading...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Booking Confirmation Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Booking Confirmation</h3>
+                <span class="modal-close" onclick="closeModal('bookingModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="booking-confirmation">
+                    <h4>Congratulations! Your venue has been booked successfully.</h4>
+                    <p>Our wedding venue specialist will contact you within 24 hours to discuss the details of your booking and help you plan your perfect day.</p>
+                    
+                    <div class="booking-details">
+                        <h5>Booking Details:</h5>
+                        <div><strong>Venue:</strong> <span id="bookingVenueName">Venue Name</span></div>
+                        <div><strong>Wedding Date:</strong> <span id="bookingDate">Date</span></div>
+                        <div><strong>Number of Guests:</strong> <span id="bookingGuests">Guest Count</span></div>
+                        <div><strong>Contact:</strong> <span id="bookingContact">Contact Info</span></div>
+                        <div><strong>Booking Reference:</strong> <span id="bookingReference">WVF-2025-</span></div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button onclick="closeModal('bookingModal')">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation between steps
+        function nextStep(currentStep) {
+            // Validate inputs if needed
+            if(currentStep === 1) {
+                // Basic validation example
+                const brideName = document.getElementById('bride-name').value;
+                const groomName = document.getElementById('groom-name').value;
+                const weddingDate = document.getElementById('wedding-date').value;
+                const guestCount = document.getElementById('guest-count').value;
+                const location = document.getElementById('location').value;
+                const email = document.getElementById('contact-email').value;
+                const phone = document.getElementById('contact-phone').value;
+                
+                if(!brideName || !groomName || !weddingDate || !guestCount || !location || !email || !phone) {
+                    alert('Please fill in all required fields to continue.');
+                    return;
+                }
+            }
+            
+            // Hide current step and show next step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${currentStep+1}`).classList.remove('hidden');
+            document.getElementById(`step${currentStep+1}`).classList.add('fade-in');
+            
+            // Update progress indicator
+            updateProgressIndicator(currentStep+1);
+        }
+        
+        function prevStep(currentStep) {
+            // Hide current step and show previous step
+            document.getElementById(`step${currentStep}`).classList.add('hidden');
+            document.getElementById(`step${currentStep-1}`).classList.remove('hidden');
+            document.getElementById(`step${currentStep-1}`).classList.add('fade-in');
+            
+            // Update progress indicator
+            updateProgressIndicator(currentStep-1);
+        }
+        
+        function updateProgressIndicator(activeStep) {
+            // Update the active step in the progress indicator
+            const steps = document.querySelectorAll('.step');
+            steps.forEach((step, index) => {
+                if(index+1 <= activeStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+        // This function should be added to your JavaScript section
+        function filterVenuesByLocation(selectedLocation) {
+    // Hide all venue cards first
+    const venueCards = document.querySelectorAll('.venue-card');
+    venueCards.forEach(card => {
+        card.style.display = 'none';
+    });
+    
+    // Show only venues matching the selected location
+    const locationVenues = document.querySelectorAll(`.venue-card[data-location="${selectedLocation}"]`);
+    locationVenues.forEach(venue => {
+        venue.style.display = 'block';
+    });
+    
+    // If no location selected or no matching venues, show all venues
+    if (selectedLocation === '' || locationVenues.length === 0) {
+        venueCards.forEach(card => {
+            card.style.display = 'block';
+        });
+    }
+}
+function showRecommendations() {
+    // Existing validation code...
+    
+    // Get selected location from step 1
+    const selectedLocation = document.getElementById('location').value;
+    
+    // Hide step 2 and show step 3
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+    document.getElementById('step3').classList.add('fade-in');
+    
+    // Filter venues based on location
+    filterVenuesByLocation(selectedLocation);
+    
+    // Update progress indicator
+    updateProgressIndicator(3);
+}
+        
+        function backToStart() {
+            // Reset form and start over
+            // (In a real app, you'd reset all form fields here)
+            document.getElementById('step3').classList.add('hidden');
+            document.getElementById('step1').classList.remove('hidden');
+            document.getElementById('step1').classList.add('fade-in');
+            
+            // Update progress indicator
+            updateProgressIndicator(1);
+        }
+        
+        
+let compareList = [];
+
+document.querySelectorAll('.btn-compare').forEach(button => {
+  button.addEventListener('click', function() {
+    const venueCard = this.closest('.venue-card');
+    const venueName = venueCard.querySelector('.venue-name').textContent;
+    const venuePrice = venueCard.querySelector('.venue-price').textContent;
+    const venueFeatures = Array.from(venueCard.querySelectorAll('.feature-badge')).map(badge => badge.textContent);
+
+    const venue = {name: venueName, price: venuePrice, features: venueFeatures};
+
+    // Check if venue already added
+    const exists = compareList.some(v => v.name === venueName);
+
+    if(!exists) {
+      if(compareList.length < 5) {
+        compareList.push(venue);
+        alert(`${venueName} added to comparison!`);
+      } else {
+        alert('You can compare up to 5 venues at a time.');
+      }
+    } else {
+      alert(`${venueName} is already added.`);
+    }
+
+    // Show compare button if 2 or more venues selected
+    if(compareList.length >= 2) {
+      document.getElementById('compareNowContainer').style.display = 'block';
+    }
+  });
+});
+
+function showCompareModal() {
+  const compareBody = document.getElementById('compareBody');
+  compareBody.innerHTML = '';
+
+  if(compareList.length < 2) {
+    compareBody.innerHTML = '<p>Please select at least two venues to compare.</p>';
+    return;
+  }
+
+  let table = '<table style="width:100%; border-collapse: collapse;">';
+  table += '<tr><th style="border:1px solid #ccc; padding:8px;">Venue Name</th>' + compareList.map(v => `<td style="border:1px solid #ccc; padding:8px;">${v.name}</td>`).join('') + '</tr>';
+  table += '<tr><th style="border:1px solid #ccc; padding:8px;">Price Range</th>' + compareList.map(v => `<td style="border:1px solid #ccc; padding:8px;">${v.price}</td>`).join('') + '</tr>';
+  table += '<tr><th style="border:1px solid #ccc; padding:8px;">Features</th>' + compareList.map(v => `<td style="border:1px solid #ccc; padding:8px;">${v.features.join(', ')}</td>`).join('') + '</tr>';
+  table += '</table>';
+
+  compareBody.innerHTML = table;
+
+  document.getElementById('compareModal').style.display = 'block';
+}
+
+// Modal functions
+        function showRecommendationDetails(name, type, description, imageSrc) {
+            const modal = document.getElementById('recommendationModal');
+            
+            // Populate modal content
+            document.getElementById('recommendationTitle').textContent = name;
+            document.getElementById('recommendationType').textContent = `Type: ${type}`;
+            document.getElementById('recommendationDescription').textContent = description;
+            document.getElementById('recommendationImage').src = imageSrc;
+            document.getElementById('recommendationImage').alt = name;
+            
+            // Show modal
+            modal.style.display = 'block';
+        }
+        
+        function showBookingConfirmation(venueName) {
+            const modal = document.getElementById('bookingModal');
+            
+            // Populate booking details from form
+            document.getElementById('bookingVenueName').textContent = venueName;
+            document.getElementById('bookingDate').textContent = document.getElementById('wedding-date').value;
+            document.getElementById('bookingGuests').textContent = document.getElementById('guest-count').value;
+            
+            const email = document.getElementById('contact-email').value;
+            const phone = document.getElementById('contact-phone').value;
+            document.getElementById('bookingContact').textContent = `${email} / ${phone}`;
+            
+            // Generate random booking reference
+            const reference = `WVF-2025-${Math.floor(10000 + Math.random() * 90000)}`;
+            document.getElementById('bookingReference').textContent = reference;
+            
+            // Show modal
+            modal.style.display = 'block';
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            const recommendationModal = document.getElementById('recommendationModal');
+            const bookingModal = document.getElementById('bookingModal');
+            
+            if (event.target === recommendationModal) {
+                recommendationModal.style.display = 'none';
+            }
+            
+            if (event.target === bookingModal) {
+                bookingModal.style.display = 'none';
+            }
+        }
+    </script>
+
+<!-- Compare Venues Modal -->
+<div id="compareModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 class="modal-title">Compare Venues</h3>
+      <span class="modal-close" onclick="closeModal('compareModal')">&times;</span>
+    </div>
+    <div class="modal-body" id="compareBody">
+      <!-- Comparison table will be dynamically generated here -->
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
